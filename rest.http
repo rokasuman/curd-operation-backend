@@ -1,0 +1,16 @@
+
+### adding the book
+
+POST http://localhost:8000/book/addbook
+Content-Type: application/json
+
+{
+  "bookName": "Atomic Habits",
+  "bookAuthor": "James Clear",
+  "publishDate": "2018-10-16"
+}
+
+### Fetching the book 
+GET  http://localhost:8000/book/booklist
+
+
