@@ -1,3 +1,4 @@
+import book from "../model/bookSchema.js";
 import Book from "../model/bookSchema.js"; // default export
 
 export const handleBookStoreController = async (req, res) => {
@@ -54,4 +55,21 @@ export const handleBookListController = async (req, res) => {
     });
   }
 };
+// for deleting the book 
+export const handleOnDelete = async(req,res) =>{
+  const body = req.body;
+  try {
+    const deleted = await book.deleteOne({_id:body._id})
+    console.log("deleted", deleted)
+
+    if(deleted.acknowledged){
+      return res.json({
+      success: true,
+      message: " books has been deleted successfully",
+      })
+    }
+  } catch (error) {
+    console.log(error)
+  }
+}
 

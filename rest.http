@@ -13,4 +13,10 @@ Content-Type: application/json
 ### Fetching the book 
 GET  http://localhost:8000/book/booklist
 
+### for deleting the book
+POST  http://localhost:8000/book/deleteBook
+Content-Type: application/json
 
+{
+ "_id": "697c77ce7e180711c2bbd190"
+}
